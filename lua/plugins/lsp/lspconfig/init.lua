@@ -138,7 +138,7 @@ for k, v in pairs(LIST_LSPCONFIG) do
 end
 
 -- unmap the default GLOBAL keymaps for LSP
-local unmap_keys = { "gri", "grn", "grr", "grt", "grx", "gra", "gO", "<C-s>", "v_an", "v_in", "gx" }
+local unmap_keys = { "gri", "grn", "grr", "grt", "grx", "gra", "gO", "v_an", "v_in", "gx" }
 for _, key in ipairs(unmap_keys) do
     pcall(vim.keymap.del, "n", key)
     pcall(vim.keymap.del, "v", key)
