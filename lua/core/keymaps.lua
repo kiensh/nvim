@@ -75,10 +75,10 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- screen navigation
-keymap("n", KEYS.ctrl.h, [[<C-w>h]])
-keymap("n", KEYS.ctrl.j, [[<C-w>j]])
-keymap("n", KEYS.ctrl.k, [[<C-w>k]])
-keymap("n", KEYS.ctrl.l, [[<C-w>l]])
+-- keymap("n", KEYS.ctrl.h, [[<C-w>h]])
+-- keymap("n", KEYS.ctrl.j, [[<C-w>j]])
+-- keymap("n", KEYS.ctrl.k, [[<C-w>k]])
+-- keymap("n", KEYS.ctrl.l, [[<C-w>l]])
 
 -- quickfix
 -- keymap("n", KEYS.leader.q.f, [[:vimgrep /<C-r><C-w>/jg **/*]])
