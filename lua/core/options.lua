@@ -10,6 +10,7 @@ vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.softtabstop = 4
 vim.opt.expandtab = true
+-- keep these buffer-local, otherwise they replace the 4-space default above for all later buffers
 vim.api.nvim_create_autocmd({ "FileType" }, {
     pattern = {
         "dart",
@@ -24,9 +25,9 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
         "http",
     },
     callback = function()
-        vim.opt.shiftwidth = 2
-        vim.opt.tabstop = 2
-        vim.opt.softtabstop = 2
+        vim.opt_local.shiftwidth = 2
+        vim.opt_local.tabstop = 2
+        vim.opt_local.softtabstop = 2
     end,
 })
 
