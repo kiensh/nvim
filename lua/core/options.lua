@@ -33,17 +33,18 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
 
 -- line wrapping
 vim.opt.wrap = false
+-- keep these window-local, otherwise they turn on the global default above for all later buffers
 vim.api.nvim_create_autocmd({ "FileType" }, {
     pattern = {
         "markdown",
         "tex",
         "bib",
     },
-    callback = function()
-        vim.opt.wrap = true
-        vim.opt.linebreak = true
-        vim.opt.breakindent = true
-        local config = { silent = true, expr = true, remap = true }
+    callback = function(args)
+        vim.opt_local.wrap = true
+        vim.opt_local.linebreak = true
+        vim.opt_local.breakindent = true
+        local config = { silent = true, expr = true, remap = true, buffer = args.buf }
         vim.keymap.set({ "n", "v" }, "j", "v:count ? 'j' : 'gj'", config)
         vim.keymap.set({ "n", "v" }, "k", "v:count ? 'k' : 'gk'", config)
     end,
